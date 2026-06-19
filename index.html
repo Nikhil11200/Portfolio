@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikhil Singh — Software Engineer</title>
+  <meta name="description" content="Nikhil Singh — Software Development Engineer. Full-stack & backend engineer building high-performance, real-time systems. CoinSwitch · UNIQLO (Fast Retailing)." />
+  <meta name="author" content="Nikhil Singh" />
+  <meta property="og:title" content="Nikhil Singh — Software Engineer" />
+  <meta property="og:description" content="Full-stack & backend engineer building high-performance, real-time systems. CoinSwitch · UNIQLO." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
+</head>
+<body>
+  <!-- ░░░ Preloader ░░░ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__logo">NS</div>
+      <div class="preloader__bar"><span></span></div>
+      <div class="preloader__pct" id="preloaderPct">loading market data… 0%</div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <canvas class="bg-canvas" id="bgCanvas"></canvas>
+  <div class="grid-overlay"></div>
+  <div class="noise"></div>
+
+  <!-- ░░░ Nav ░░░ -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__brand" data-cursor="hover">
+      <span class="nav__brand-mark">NS</span>
+      <span class="nav__brand-text">Nikhil Singh</span>
+    </a>
+    <span class="nav__hint">📈 navigate via the chart →</span>
+    <a href="#contact" class="nav__cta" data-cursor="hover">Let's talk →</a>
+    <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <!-- ░░░ Chart-only nav: floating candlestick dock ░░░ -->
+  <aside class="dock" id="dock" aria-label="Section navigation">
+    <div class="dock__item" data-section="about"      data-cursor="hover"><span class="dock__label">About</span><span class="dock__candle up"></span></div>
+    <div class="dock__item" data-section="experience" data-cursor="hover"><span class="dock__label">Experience</span><span class="dock__candle up"></span></div>
+    <div class="dock__item" data-section="projects"   data-cursor="hover"><span class="dock__label">Projects</span><span class="dock__candle down"></span></div>
+    <div class="dock__item" data-section="skills"      data-cursor="hover"><span class="dock__label">Skills</span><span class="dock__candle up"></span></div>
+    <div class="dock__item" data-section="contact"     data-cursor="hover"><span class="dock__label">Contact</span><span class="dock__candle up"></span></div>
+  </aside>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main>
+    <!-- ░░░ HERO ░░░ -->
+    <section class="hero" id="hero">
+      <div class="hero__left">
+        <div class="hero__status reveal">
+          <span class="hero__status-dot"></span> Open to SDE / Backend roles · 2026
+        </div>
+        <h1 class="hero__title">
+          <span class="line"><span class="word">Nikhil</span></span>
+          <span class="line"><span class="word grad">Singh</span></span>
+        </h1>
+        <div class="hero__role">
+          <span class="hero__role-prefix">&gt;</span>
+          <span id="typewriter"></span><span class="caret">_</span>
+        </div>
+        <p class="hero__desc reveal">
+          Software engineer building <strong>high-performance, real-time systems</strong>.
+          Shipping a pro crypto-trading platform at <strong>CoinSwitch</strong> — previously deployed
+          AI infrastructure at <strong>UNIQLO</strong> in Tokyo.
+        </p>
+        <div class="hero__actions reveal">
+          <a href="#projects" class="btn btn--primary magnetic" data-cursor="hover"><span>View my work</span></a>
+          <a href="Resume~Nikhil.pdf" class="btn btn--ghost magnetic" data-cursor="hover" target="_blank" rel="noopener"><span>Download résumé</span></a>
+        </div>
+        <div class="hero__socials reveal">
+          <a href="https://github.com/Nikhil11200" target="_blank" rel="noopener" data-cursor="hover">GitHub</a>
+          <a href="https://linkedin.com/in/nikhil611" target="_blank" rel="noopener" data-cursor="hover">LinkedIn</a>
+          <a href="https://leetcode.com/u/Nikhill11/" target="_blank" rel="noopener" data-cursor="hover">LeetCode</a>
+          <a href="https://codeforces.com/profile/masterkkk" target="_blank" rel="noopener" data-cursor="hover">Codeforces</a>
+          <a href="mailto:nikhil.singh.ug22@nsut.ac.in" data-cursor="hover">Email</a>
+        </div>
+      </div>
+
+      <!-- Interactive candlestick "career chart" navigator -->
+      <div class="ticker-panel reveal" id="tickerPanel">
+        <div class="ticker-panel__head">
+          <div class="tp-symbol"><span class="tp-dot"></span> NKHL<span class="tp-quote">/SDE</span></div>
+          <div class="tp-price">
+            <span id="tpPrice">94.20</span>
+            <span class="tp-change up" id="tpChange">▲ +422%</span>
+          </div>
+          <div class="tp-tabs"><span>1D</span><span>1M</span><span>1Y</span><span class="active">ALL</span></div>
+        </div>
+        <div class="chart" id="chart">
+          <div class="chart__crosshair-x" id="crossX"></div>
+          <div class="chart__crosshair-y" id="crossY"></div>
+          <div class="chart__candles" id="chartCandles"></div>
+          <div class="chart__axis" id="chartAxis"></div>
+          <div class="chart__tooltip" id="chartTooltip"></div>
+        </div>
+        <div class="ticker-panel__foot">
+          <span class="blink-dot"></span> click a <em>glowing</em> candle to open a section — my career, charted ↗
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ░░░ TICKER TAPE ░░░ -->
+    <div class="ticker-tape" aria-hidden="true">
+      <div class="ticker-tape__track" id="tickerTrack"></div>
+    </div>
+
+    <!-- ░░░ ABOUT ░░░ -->
+    <section class="section about" id="about">
+      <div class="section__head reveal">
+        <h2 class="section__title">About</h2>
+      </div>
+      <div class="about__grid">
+        <div class="about__bio reveal">
+          <p>I'm a <strong>B.Tech (Information Technology)</strong> graduate from <strong>NSUT, New Delhi</strong> (CGPA 8.21), and a software engineer who likes the hard parts — real-time data, concurrency, and systems that can't afford to go down.</p>
+          <p>At <strong>CoinSwitch</strong> I work across the stack on <em>CS Pro</em>, a professional trading platform, in <strong>Go</strong> and <strong>React Native</strong>. At <strong>UNIQLO (Fast Retailing)</strong> in Tokyo I built and deployed a production <strong>RAG</strong> system on GCP. I'm a <strong>Codeforces Specialist</strong> and a <strong>Smart India Hackathon</strong> national finalist.</p>
+          <p>I measure my code by impact — latency cut, cost saved, downtime avoided.</p>
+        </div>
+        <div class="about__stats">
+          <div class="stat reveal" data-cursor="hover">
+            <div class="stat__num"><span class="count" data-target="2" data-suffix="s" data-prefix="<">0</span></div>
+            <div class="stat__label">affiliate migration runtime<br/><span>(down from ~1 hour)</span></div>
+          </div>
+          <div class="stat reveal" data-cursor="hover">
+            <div class="stat__num"><span class="count" data-target="120" data-suffix="+">0</span></div>
+            <div class="stat__label">man-days saved / month<br/><span>via RAG at UNIQLO</span></div>
+          </div>
+          <div class="stat reveal" data-cursor="hover">
+            <div class="stat__num">$<span class="count" data-target="100" data-suffix="K+">0</span></div>
+            <div class="stat__label">projected annual cloud<br/><span>cost reduction</span></div>
+          </div>
+          <div class="stat reveal" data-cursor="hover">
+            <div class="stat__num"><span class="count" data-target="70" data-suffix="%">0</span></div>
+            <div class="stat__label">faster internal<br/><span>document access</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ EXPERIENCE ░░░ -->
+    <section class="section experience" id="experience">
+      <div class="section__head reveal">
+        <h2 class="section__title">Experience</h2>
+      </div>
+      <div class="timeline">
+
+        <!-- CoinSwitch — styled as a live trading position ticket -->
+        <article class="tl-item tl-item--trade reveal" data-cursor="hover">
+          <div class="tl-item__node"></div>
+          <div class="tl-item__date">Jan 2026 — Jun 2026</div>
+          <div class="tl-item__body">
+            <div class="trade-ribbon">
+              <span class="trade-ribbon__side up">● LONG</span>
+              <span class="trade-ribbon__pl">P&amp;L <strong>+∞%</strong></span>
+              <span class="trade-ribbon__live">LIVE</span>
+            </div>
+            <div class="tl-item__head">
+              <h3>Software Development Engineer Intern</h3>
+              <span class="tl-item__co">CoinSwitch <span class="tl-item__loc">· Bengaluru, India <span class="flag">🇮🇳</span></span></span>
+            </div>
+            <ul class="tl-item__points">
+              <li>Building <strong>CS Pro</strong>, CoinSwitch's professional trading platform, in <strong>Go</strong> — automated affiliate migration workflows, cutting a manual process from <strong>~1 hour to under 2 seconds</strong>.</li>
+              <li>Optimized <strong>order APIs</strong> for the INR–USDT trading workflow and wrote <strong>BDD test suites</strong> in CI/CD, safeguarding critical P0 flows from regressions.</li>
+              <li>Engineered a <strong>Master Affiliate Dashboard</strong> with real-time visibility into KOL trading volume, fees, P&amp;L and commissions across custom time ranges.</li>
+              <li>Integrated <strong>golangci-lint</strong> into CI and shipped <strong>Claude-powered automated fix suggestions</strong>, streamlining PR reviews.</li>
+              <li>Owned <strong>production on-call</strong> — monitoring with New Relic, Grafana &amp; AWS to keep the platform reliable.</li>
+            </ul>
+            <div class="tl-item__tags">
+              <span>Go</span><span>React Native</span><span>CI/CD</span><span>BDD</span><span>New Relic</span><span>Grafana</span><span>AWS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- UNIQLO — styled as a LifeWear apparel price tag -->
+        <article class="tl-item tl-item--apparel reveal" data-cursor="hover">
+          <div class="tl-item__node"></div>
+          <div class="tl-item__date">May 2025 — Jul 2025</div>
+          <div class="tl-item__body">
+            <div class="apparel-tag">
+              <span class="apparel-tag__hole"></span>
+              <span class="apparel-tag__brand">LifeWear</span>
+              <span class="apparel-tag__meta">MADE IN&nbsp; TOKYO · 東京</span>
+            </div>
+            <div class="tl-item__head">
+              <h3>Software Development Engineer Intern</h3>
+              <span class="tl-item__co">Fast Retailing (UNIQLO) <span class="tl-item__loc">· Tokyo, Japan <span class="flag">🇯🇵</span></span></span>
+            </div>
+            <ul class="tl-item__points">
+              <li>Designed, built &amp; deployed a <strong>Retrieval-Augmented Generation (RAG)</strong> system on GCP — saving <strong>120+ man-days / month</strong> and cutting document access time by <strong>70%</strong>.</li>
+              <li>Worked with the MKDB team to optimize GCP infrastructure across <strong>BigQuery</strong>, improving slot utilization and eliminating redundant jobs for a projected <strong>$100,000+ annual</strong> cost reduction.</li>
+            </ul>
+            <div class="tl-item__tags">
+              <span>GCP</span><span>RAG / GenAI</span><span>BigQuery</span><span>Python</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ░░░ PROJECTS ░░░ -->
+    <section class="section projects" id="projects">
+      <div class="section__head reveal">
+        <h2 class="section__title">Projects</h2>
+      </div>
+      <div class="projects__grid">
+
+        <a class="card tilt reveal" href="https://github.com/Nikhil11200/Chessly" target="_blank" rel="noopener" data-cursor="hover">
+          <div class="card__glow"></div>
+          <div class="card__top"><span class="card__index">/01</span><span class="card__arrow">↗</span></div>
+          <h3 class="card__title">Chessly</h3>
+          <p class="card__sub">Real-time multiplayer chess platform</p>
+          <p class="card__desc">A scalable multiplayer chess platform with Google OAuth, dynamic matchmaking, player profiles and configurable time controls (Blitz / Rapid / Custom). WebSocket synchronization via Socket.io keeps game state consistent across clients — live moves, in-game chat, timers and seamless reconnection on network failures.</p>
+          <div class="card__tags"><span>React</span><span>Node.js</span><span>Socket.io</span><span>MongoDB</span></div>
+        </a>
+
+        <a class="card tilt reveal" href="https://github.com/Nikhil11200/HealthcareMicroservice" target="_blank" rel="noopener" data-cursor="hover">
+          <div class="card__glow"></div>
+          <div class="card__top"><span class="card__index">/02</span><span class="card__arrow">↗</span></div>
+          <h3 class="card__title">Healthcare Microservices</h3>
+          <p class="card__sub">Distributed event-driven architecture</p>
+          <p class="card__desc">A distributed microservices system for patient management, billing and analytics — exposing both REST and gRPC APIs with secure JWT auth and role-based access control. Kafka drives asynchronous event-driven workflows; Docker containerization ensures fault tolerance, scalability and independent deployment.</p>
+          <div class="card__tags"><span>Spring Boot</span><span>Kafka</span><span>gRPC</span><span>Docker</span><span>JWT</span></div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ░░░ SKILLS ░░░ -->
+    <section class="section skills" id="skills">
+      <div class="section__head reveal">
+        <h2 class="section__title">Skills &amp; Tooling</h2>
+      </div>
+      <div class="skills__grid">
+        <div class="skills__group reveal" data-cursor="hover">
+          <h4>Languages</h4>
+          <div class="chips"><span>Java</span><span>JavaScript</span><span>Go</span><span>SQL</span></div>
+        </div>
+        <div class="skills__group reveal" data-cursor="hover">
+          <h4>Frameworks</h4>
+          <div class="chips"><span>Spring Boot</span><span>Node.js</span><span>Express.js</span><span>React.js</span><span>React Native</span></div>
+        </div>
+        <div class="skills__group reveal" data-cursor="hover">
+          <h4>Cloud &amp; DevOps</h4>
+          <div class="chips"><span>GCP</span><span>AWS</span><span>Docker</span><span>Kafka</span><span>gRPC</span><span>REST</span><span>Git</span><span>Grafana</span><span>New Relic</span></div>
+        </div>
+        <div class="skills__group reveal" data-cursor="hover">
+          <h4>Databases</h4>
+          <div class="chips"><span>MySQL</span><span>MongoDB</span><span>BigQuery</span></div>
+        </div>
+        <div class="skills__group reveal" data-cursor="hover">
+          <h4>Concepts</h4>
+          <div class="chips"><span>DSA</span><span>OOP</span><span>Microservices</span><span>WebSockets</span><span>DBMS</span><span>Operating Systems</span></div>
+        </div>
+        <div class="skills__group reveal" data-cursor="hover">
+          <h4>Achievements</h4>
+          <div class="chips"><span>Codeforces Specialist</span><span>SIH '24 National Finalist</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ CONTACT ░░░ -->
+    <section class="section contact" id="contact">
+      <div class="contact__inner reveal">
+        <h2 class="contact__title">Let's build<br/>something <span class="grad">fast.</span></h2>
+        <p class="contact__desc">I'm actively looking for <strong>SDE / backend</strong> roles. If you're hiring or just want to talk systems, my inbox is open.</p>
+        <a href="mailto:nikhil.singh.ug22@nsut.ac.in" class="contact__email magnetic" data-cursor="hover">nikhil.singh.ug22@nsut.ac.in</a>
+        <div class="contact__links">
+          <a href="https://github.com/Nikhil11200" target="_blank" rel="noopener" data-cursor="hover">GitHub ↗</a>
+          <a href="https://linkedin.com/in/nikhil611" target="_blank" rel="noopener" data-cursor="hover">LinkedIn ↗</a>
+          <a href="https://leetcode.com/u/Nikhill11/" target="_blank" rel="noopener" data-cursor="hover">LeetCode ↗</a>
+          <a href="https://codeforces.com/profile/masterkkk" target="_blank" rel="noopener" data-cursor="hover">Codeforces ↗</a>
+          <a href="tel:+919350279268" data-cursor="hover">+91 93502 79268</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Nikhil Singh</span>
+    <span class="footer__built">Designed &amp; built from scratch · Delhi → Bengaluru</span>
+    <a href="#hero" data-cursor="hover">Back to top ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
